@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Español a diario — тренажёр живого испанского</title>
+<meta name="theme-color" content="#0f1115">
+<meta name="description" content="Тренажёр живого разговорного испанского на 15–20 минут в день">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Español">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#0f1115; --bg2:#161a21; --bg3:#1e242e; --line:#2a323f;
+  --tx:#e8ecf2; --tx2:#9aa5b5; --tx3:#69748a;
+  --acc:#ff9f45; --acc2:#ffd166; --ok:#4ade80; --bad:#f87171; --blue:#7dd3fc;
+  --r:14px; --sh:0 8px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  -webkit-text-size-adjust:100%; -webkit-user-select:none; user-select:none; overscroll-behavior-y:contain;
+  background:radial-gradient(1200px 600px at 50% -10%, #1b2130 0%, var(--bg) 60%);
+  color:var(--tx); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh; padding-bottom:90px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:calc(18px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.flagdot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,#c60b1e 0 33%,#ffc400 33% 66%,#c60b1e 66%);box-shadow:0 0 0 3px rgba(255,196,0,.12)}
+.spacer{flex:1}
+.chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--tx2);white-space:nowrap}
+.chip b{color:var(--tx)}
+.iconbtn{background:var(--bg2);border:1px solid var(--line);color:var(--tx2);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:13px}
+.iconbtn:hover{color:var(--tx);border-color:#3a465a}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,17,21,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:1;min-width:66px;background:none;border:0;color:var(--tx3);padding:9px 4px 10px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-top:2px solid transparent;transition:.15s}
+nav button .ic{font-size:19px;line-height:1}
+nav button.on{color:var(--acc);border-top-color:var(--acc)}
+nav .badge{position:absolute;transform:translate(14px,-6px);background:var(--acc);color:#181207;border-radius:999px;font-size:10px;font-weight:700;padding:1px 5px;min-width:16px}
+
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0;box-shadow:var(--sh)}
+.card.flat{box-shadow:none;background:var(--bg2)}
+h2{font-size:19px;margin:22px 0 4px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 8px;color:var(--tx)}
+.sub{color:var(--tx2);font-size:13.5px;margin:0 0 14px}
+.muted{color:var(--tx3);font-size:12.5px}
+
+.btn{background:linear-gradient(180deg,#ffab5e,#f58a2e);color:#241300;border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:650;cursor:pointer;width:100%;transition:.12s}
+.btn:active{transform:scale(.985)}
+.btn.sec{background:var(--bg3);color:var(--tx);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--tx2);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+
+.es{font-size:26px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.es.sm{font-size:20px}
+.ru{color:var(--tx2);font-size:16px;margin-top:8px}
+.note{margin-top:14px;padding:10px 12px;background:rgba(125,211,252,.07);border-left:2px solid var(--blue);border-radius:0 8px 8px 0;font-size:13.5px;color:#b9cbdc}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin-right:6px}
+
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}
+.grades button{border:1px solid var(--line);background:var(--bg3);color:var(--tx);border-radius:11px;padding:11px 4px;cursor:pointer;font-size:13px;font-weight:600}
+.grades button small{display:block;font-weight:400;color:var(--tx3);font-size:10.5px;margin-top:2px}
+.grades button.g0{border-color:#5b2b2b;color:#fca5a5}
+.grades button.g3{border-color:#2c5236;color:#86efac}
+
+.prog{height:5px;background:var(--bg3);border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.stages{display:flex;gap:5px;margin:12px 0 0}
+.stages div{flex:1;height:4px;border-radius:99px;background:var(--bg3)}
+.stages div.done{background:var(--ok)}
+.stages div.now{background:var(--acc)}
+
+.ring{width:96px;height:96px;margin:6px auto 2px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+
+.dlg{margin:10px 0}
+.turn{display:flex;gap:10px;margin:12px 0;align-items:flex-start}
+.turn .av{width:30px;height:30px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 30px;color:var(--tx2)}
+.turn.me .av{background:linear-gradient(180deg,#ffab5e,#f58a2e);color:#241300;font-weight:700}
+.bub{background:var(--bg3);border-radius:4px 14px 14px 14px;padding:10px 13px;max-width:100%}
+.turn.me .bub{background:rgba(255,159,69,.12);border:1px solid rgba(255,159,69,.28);border-radius:14px 4px 14px 14px}
+.bub .es{font-size:16.5px;font-weight:500}
+.bub .ru{font-size:13.5px;margin-top:4px}
+.hidden-line{color:var(--tx3);font-style:italic;font-size:14px}
+
+input,textarea{-webkit-user-select:text;user-select:text}
+input[type=text],input[type=search],select{width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label.f{display:block;font-size:13px;color:var(--tx2);margin:14px 0 5px}
+
+.list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.li{background:var(--bg2);padding:12px 14px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.li:hover{background:var(--bg3)}
+.li .g{flex:1;min-width:0}
+.li .g .a{font-size:15.5px;font-weight:500}
+.li .g .b{font-size:13px;color:var(--tx2);margin-top:2px}
+.li .play{flex:0 0 auto;background:var(--bg3);border:1px solid var(--line);border-radius:9px;width:34px;height:34px;color:var(--tx2);cursor:pointer;font-size:14px}
+
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar .h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar .t{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f58a2e,var(--acc2))}
+.heat{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:6px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--bg3)}
+.heat i.l1{background:#4a3a1e}.heat i.l2{background:#8a6224}.heat i.l3{background:#d08a2a}.heat i.l4{background:var(--acc2)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi div{background:var(--bg3);border-radius:12px;padding:13px;text-align:center}
+.kpi b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.kpi span{font-size:11.5px;color:var(--tx3)}
+
+.sr{margin-top:12px;padding:11px 13px;border-radius:11px;background:var(--bg3);font-size:14px}
+.sr.ok{background:rgba(74,222,128,.1);color:#a7f3c6}
+.sr.no{background:rgba(248,113,113,.1);color:#fca5a5}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;background:var(--bg3);color:var(--tx2);margin:0 5px 5px 0;border:1px solid var(--line)}
+.center{text-align:center}
+.fade{animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.big-emoji{font-size:44px;line-height:1;margin-bottom:6px}
+@media(max-width:520px){
+  .es{font-size:22px}.kpi b{font-size:20px}
+  .wrap{padding:0 12px}
+  nav .wrap{padding:0 4px}
+  nav button{min-width:0;font-size:9.5px;padding:8px 1px 9px;gap:2px}
+  nav button .ic{font-size:17px}
+  nav .badge{transform:translate(11px,-6px);font-size:9px}
+  .kpi{gap:7px}.kpi div{padding:11px 4px}.kpi span{font-size:10.5px}
+  .grades button{font-size:12px;padding:10px 2px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav"></div></nav>
+<div class="wrap">
+<header>
+  <div class="logo"><span class="flagdot"></span>Español <b>a diario</b></div>
+  <div class="spacer"></div>
+  <span class="chip" id="streakChip">🔥 <b>0</b></span>
+  <button class="iconbtn" onclick="go('ajustes')">⚙︎</button>
+</header>
+<main id="app"></main>
+</div>
+<script>
+/* ============================================================
+   КОРПУС ФРАЗ.  Формат строки:  español | русский | заметка
+   Строка вида  #категория уровень  переключает раздел.
+   Категории: core, calle, tel, tienda, gestion
+   Уровень: 1 = железное ядро, 2 = расширение, 3 = шлифовка
+   Можно спокойно дописывать свои строки — приложение подхватит.
+   ============================================================ */
+const PHRASES = `
+#core 1
+Perdona, no te he entendido. | Извини, я не понял. | На «вы»: Perdone, no le he entendido.
+¿Me lo puedes repetir, por favor? | Можешь повторить, пожалуйста? | Самая нужная фраза первого года.
+Más despacio, por favor. | Помедленнее, пожалуйста. | Можно просто: Más despacio.
+Estoy aprendiendo español. | Я учу испанский. | Скажи это сразу — и с тобой заговорят медленнее.
+Todavía no hablo muy bien. | Я пока говорю не очень хорошо. | todavía = пока, ещё
+¿Cómo se dice esto en español? | Как это сказать по-испански? | Показываешь пальцем и спрашиваешь.
+¿Qué significa eso? | Что это значит? | Или короче: ¿Eso qué es?
+Espera un momento, que lo pienso. | Погоди секунду, я подумаю. | «que» тут = «а то я / дай мне», очень по-испански.
+A ver... cómo te lo explico. | Так... как бы тебе объяснить. | Идеальный заполнитель паузы.
+Es que no sé la palabra. | Дело в том, что я не знаю слова. | Es que... — испанское «дело в том, что».
+¿Me lo puedes escribir? | Можешь мне это написать? | Спасение при цифрах и адресах.
+No estoy seguro. | Я не уверен. | Женщина скажет: no estoy segura.
+Creo que sí. | Думаю, да. | Creo que no — думаю, нет.
+Ni idea. | Понятия не имею. | Разговорное, все так говорят.
+¿Cómo? | Что? / Как? | Переспрос. Не говори ¿Qué? — звучит грубовато.
+¿Perdona? | Прости, что? | Вежливый переспрос.
+Vale, ya lo entiendo. | Ясно, теперь понял. | Vale — испанское «окей», слышится каждые 20 секунд.
+Sí, sí, claro. | Да-да, конечно. | Удвоение sí звучит естественно.
+Bueno, más o menos. | Ну, более-менее. | Универсальный ответ на «как дела / как испанский».
+Dame un segundo. | Дай секунду. | На «вы»: Deme un segundo.
+Es un poco difícil de explicar. | Это немного сложно объяснить. | Покупает тебе время.
+No sé cómo se dice. | Не знаю, как это сказать. | Честно и работает.
+¿Me repites la última parte? | Повторишь последнюю часть? | Лучше, чем просить повторить всё.
+Ah, vale, vale. | А, понял, понял. | Показывает, что ты следишь за разговором.
+Entonces... | Значит... / Тогда... | Тянет время и звучит по-испански.
+O sea... | То есть... | Заполнитель номер один у испанцев.
+Pues... | Ну... | Начинай так почти любую фразу.
+La verdad es que... | По правде говоря... | Даёт полторы секунды на подумать.
+No pasa nada. | Ничего страшного. | Ответ на чужое извинение.
+Tranquilo, no hay problema. | Спокойно, никаких проблем. | Женщине: tranquila.
+#core 2
+¿Puedes hablar un poco más alto? | Можешь говорить чуть громче? | На улице и по телефону.
+Perdona, ¿te importa repetírmelo? | Извини, не сложно повторить? | Более вежливый вариант.
+Creo que te he entendido mal. | Кажется, я тебя неправильно понял. | Спасает от недоразумений.
+¿Eso cómo se escribe? | Как это пишется? | Про имена, улицы, названия.
+Lo he entendido casi todo. | Я понял почти всё. | Честный статус.
+Se me ha olvidado la palabra. | Я забыл слово. | Испанцы говорят именно так, через se me.
+Es lo mismo, ¿no? | Это то же самое, да? | Проверить догадку.
+¿Se dice así? | Так говорят? | Просишь поправить — люди это любят.
+Corrígeme si digo algo mal. | Поправляй меня, если я говорю неправильно. | Мощная фраза, открывает людей.
+Poco a poco voy aprendiendo. | Понемногу учусь. | Poco a poco — очень испанское.
+Llevo poco tiempo aquí. | Я тут недавно. | llevo + время = «я уже столько-то»
+¿Cómo lo dirías tú? | А ты как бы это сказал? | Просишь естественный вариант.
+Es que me falta vocabulario. | Мне просто не хватает словарного запаса. | Точное объяснение своей проблемы.
+Más o menos me defiendo. | Более-менее справляюсь. | defenderse = «сносно объясняться».
+Voy pillando cosas. | Потихоньку схватываю. | Очень разговорное, pillar = ловить, схватывать.
+
+#calle 1
+¡Buenas! | Приветствую! | Универсальное приветствие в любое время суток. Учи первым.
+Buenos días. | Доброе утро. | До обеда, примерно до 14:00.
+Buenas tardes. | Добрый день. | После обеда и до темноты.
+Buenas noches. | Доброй ночи / добрый вечер. | И при встрече вечером, и на прощание.
+¿Qué tal? | Как дела? | Самое частое. Не требует подробного ответа.
+Muy bien, ¿y tú? | Очень хорошо, а ты? | Автоматический ответ, доведи до рефлекса.
+Bien, bien. | Нормально, нормально. | Удвоение = звучит естественно.
+Aquí andamos. | Да вот, потихоньку. | Очень испанский ответ на ¿qué tal?
+Tirando. | Помаленьку. | Разговорное, немного «ну так себе».
+Hasta luego. | До скорого. | Говорят даже незнакомым, выходя из магазина.
+Venga, hasta luego. | Ну давай, пока. | Venga — испанское «ну ладно / давай».
+Nos vemos. | Увидимся. | Нейтральное прощание.
+Que vaya bien. | Всего хорошего. | Тёплое прощание.
+Igualmente. | Взаимно. | Ответ на любое пожелание.
+Gracias, muy amable. | Спасибо, вы очень любезны. | Работает и на ты, и на вы.
+De nada. | Не за что. | Или просто: Nada, nada.
+Perdona. | Извини. | Привлечь внимание или извиниться. На «вы»: Perdone.
+Disculpa, ¿te puedo preguntar una cosa? | Извини, можно у тебя спросить? | Идеальное начало обращения к незнакомому.
+Con permiso. | Разрешите. | Когда протискиваешься мимо людей.
+Perdona, ¿me dejas pasar? | Извини, пропустишь? | В метро, в автобусе.
+¿Tienes hora? | Не подскажешь время? | Тебя об этом спросят — узнавай на слух.
+Son las tres y media. | Сейчас полчетвёртого. | Ответ на вопрос о времени.
+Perdona, ¿sabes dónde está el metro? | Извини, не знаешь, где метро? | Шаблон: ¿sabes dónde está + место?
+¿Hay una farmacia por aquí cerca? | Есть аптека где-то рядом? | por aquí cerca = тут поблизости
+¿Cómo llego a la estación? | Как добраться до вокзала? | Шаблон: ¿Cómo llego a...?
+¿Está lejos? | Это далеко? | Ответ: No, está aquí al lado.
+Está aquí al lado. | Это тут рядом. | al lado = совсем рядом
+Todo recto y luego a la derecha. | Прямо, потом направо. | Слушай эти слова в ответах.
+Gira a la izquierda en el semáforo. | Поверни налево на светофоре. | semáforo = светофор
+Está a cinco minutos andando. | Это в пяти минутах пешком. | andando = пешком (в Испании чаще, чем a pie)
+Lo siento, no lo sé, no soy de aquí. | Извини, не знаю, я не местный. | Твой законный выход из любого вопроса на улице.
+Creo que es por allí. | Кажется, это туда. | Можно и просто махнуть рукой.
+Espera, que lo miro en el móvil. | Погоди, посмотрю в телефоне. | Абсолютно нормальный ответ.
+#calle 2
+¡Qué calor hace hoy! | Ну и жара сегодня! | Универсальный испанский small talk.
+Vaya frío, ¿eh? | Ну и холод, а? | Vaya + существительное = «ну и ...»
+Menudo día. | Ну и денёк. | Menudo — то же самое, что vaya.
+¿A qué piso vas? | Тебе на какой этаж? | В лифте. Ответ: Al cuarto.
+Yo también voy al cuarto. | Мне тоже на четвёртый. | Числа этажей: primero, segundo, tercero, cuarto.
+Que tengas un buen día. | Хорошего дня. | Ответ: Igualmente / Lo mismo digo.
+Lo mismo digo. | И тебе того же. | Дословно «то же самое говорю».
+¿Vives por aquí? | Живёшь тут рядом? | Начало разговора с соседом.
+Llevo dos años aquí. | Я тут два года. | llevo + время = сколько ты уже где-то.
+Soy de Rusia, pero vivo aquí. | Я из России, но живу здесь. | Отвечаешь на самый частый вопрос.
+Trabajo en remoto, desde casa. | Работаю удалённо, из дома. | Второй самый частый вопрос.
+Trabajo con el mercado español. | Работаю с испанским рынком. | Твоя личная фраза, выучи наизусть.
+¿Quién es el último? | Кто последний? | В очереди в булочной, у врача — обязательная фраза.
+Voy detrás de ti. | Я за тобой. | Ответ в очереди.
+¿Es aquí la cola? | Здесь очередь? | cola = очередь
+Perdona, es que llevo prisa. | Извини, я просто тороплюсь. | llevar prisa = торопиться
+¿Este asiento está libre? | Это место свободно? | В кафе, в транспорте.
+¿Te importa si me siento aquí? | Не против, если я сяду здесь? | ¿Te importa si...? — очень полезный шаблон.
+¿Me puedes echar una mano? | Можешь помочь? | echar una mano = подсобить
+¿Me haces una foto? | Сфотографируешь меня? | Тебя об этом попросят туристы.
+¿Sabes si este autobús va al centro? | Не знаешь, этот автобус идёт в центр? | ¿Sabes si...? — шаблон номер один.
+Se me ha pasado la parada. | Я проехал свою остановку. | Классическое se me + глагол.
+¿Tienes cambio? | Есть мелочь / разменять? | cambio = сдача, мелочь
+¡Cuidado! | Осторожно! | Крикнуть на улице.
+No te preocupes. | Не переживай. | Успокоить собеседника.
+¿Qué ha dicho? | Что он сказал? | Спросить у третьего человека.
+#calle 3
+Es que ahora mismo voy con prisa, perdona. | Просто я сейчас тороплюсь, извини. | Вежливо свернуть разговор.
+Otro día hablamos, ¿vale? | В другой раз поговорим, ок? | Мягкий выход из беседы.
+Oye, una cosa... | Слушай, такое дело... | Так начинают почти любую просьбу.
+Pues nada, que te vaya bien. | Ну, всего тебе хорошего. | Классическая испанская концовка разговора.
+Anda, qué casualidad. | Надо же, какое совпадение. | Реакция на неожиданную встречу.
+No me digas. | Да ты что. | Реакция на новость, показывает интерес.
+¡Qué bien! | Как здорово! | Простая живая реакция.
+¡Qué faena! | Вот засада! | Сочувствие чужой неприятности.
+Bueno, ya nos vemos por aquí. | Ладно, ещё увидимся тут. | Соседский вариант прощания.
+
+#tel 1
+¿Dígame? | Алло? | Так испанцы отвечают на звонок. Просто «Sí» тоже нормально.
+Hola, buenos días, llamo por... | Здравствуйте, я звоню по поводу... | llamar por = звонить по поводу
+Llamo para pedir cita. | Звоню, чтобы записаться. | pedir cita = записаться на приём
+Quería pedir cita con el médico. | Я хотел бы записаться к врачу. | Quería вместо quiero = вежливо.
+¿Con quién hablo? | С кем я говорю? | Уточнить собеседника.
+Soy Maxim. ¿Me oye bien? | Это Максим. Вы меня хорошо слышите? | oír = слышать
+Perdone, se corta un poco. | Извините, немного прерывается. | cortarse = обрываться (о связи)
+No le oigo bien, ¿me lo repite? | Плохо вас слышу, повторите? | Твоя главная телефонная фраза.
+¿Me puede hablar un poco más despacio, por favor? | Можете говорить немного медленнее? | По телефону проси это сразу.
+Un momento, que lo apunto. | Секунду, я запишу. | apuntar = записывать
+¿Me lo puede deletrear? | Можете продиктовать по буквам? | Спасение с именами и адресами.
+Mi nombre se escribe: eme, a, equis, i, eme. | Моё имя пишется: M-A-X-I-M. | Выучи испанские названия букв своего имени.
+¿A qué hora? | Во сколько? | Короткий уточняющий вопрос.
+¿Qué día tiene libre? | Какой день у вас свободен? | Записываешься на приём.
+El martes me va bien. | Вторник мне подходит. | Шаблон: me va bien / no me va bien.
+¿Podría ser por la tarde? | Можно во второй половине дня? | podría = могло бы, максимально вежливо
+Perfecto, entonces quedamos así. | Отлично, тогда так и договорились. | quedar = договариваться о встрече
+Muy amable, hasta luego. | Очень любезно, до свидания. | Стандартная концовка звонка.
+#tel 2
+Estoy aprendiendo español, disculpe si no le entiendo bien. | Я учу испанский, извините, если плохо понимаю. | Скажи это в начале звонка — тон разговора сразу меняется.
+¿Me puede pasar con atención al cliente? | Можете соединить со службой поддержки? | pasar con = соединить с
+¿Me lo puede confirmar por email? | Можете подтвердить по почте? | Обязательно проси, пока язык слабый.
+¿Me puede enviar un WhatsApp con los datos? | Можете прислать данные в WhatsApp? | В Испании это абсолютно нормальная просьба.
+¿Me da su número, por favor? | Дадите ваш номер, пожалуйста? | dar = давать
+Le llamo luego. | Я вам перезвоню. | На «ты»: Te llamo luego.
+¿Puede llamarme más tarde? | Можете перезвонить позже? | más tarde = позже
+Ahora no puedo hablar, ¿te llamo luego? | Сейчас не могу говорить, перезвоню? | Спасает, когда ты не готов.
+¿Sigues ahí? | Ты ещё тут? | Когда повисла пауза.
+Se ha cortado, perdona. | Связь оборвалась, извини. | Про сорвавшийся звонок.
+Estoy en la calle y hay mucho ruido. | Я на улице, тут очень шумно. | Отличное оправдание переспросить.
+¿Me lo puede repetir más despacio? Es que soy extranjero. | Повторите помедленнее? Я иностранец. | Работает безотказно.
+Prefiero que me lo escriba, si no le importa. | Я предпочту, чтобы вы написали, если не сложно. | Вежливо и снимает нагрузку.
+Entonces, si le he entendido bien... | Значит, если я правильно понял... | Проверь понимание в конце разговора. Обязательно.
+Le confirmo mañana. | Подтвержу вам завтра. | Даёт время подготовиться.
+#tel 3
+Te escribo por el tema de la reunión. | Пишу по поводу встречи. | por el tema de = по поводу
+Quería comentarte una cosa. | Хотел с тобой обсудить одну вещь. | comentar = обсудить, рассказать
+¿Te viene bien el jueves a las diez? | Тебе подходит четверг в десять? | venir bien = подходить (о времени)
+¿Podemos moverlo a otra hora? | Можем перенести на другое время? | mover = сдвинуть
+Lo dejamos para la semana que viene. | Перенесём на следующую неделю. | la semana que viene = на следующей неделе
+Voy con cinco minutos de retraso. | Опаздываю на пять минут. | Напиши это в WhatsApp — так и делают.
+Perdona el retraso. | Извини за опоздание. | Коротко и достаточно.
+Se me ha complicado el día. | У меня день не задался. | Универсальное объяснение.
+Quedamos a las siete, ¿no? | Договорились на семь, да? | Перепроверка деталей.
+Te paso los datos por correo. | Скину тебе данные на почту. | pasar = передать, скинуть
+¿Lo hablamos en una llamada? | Обсудим это по звонку? | Предложить созвон.
+Cuando puedas, me dices. | Как сможешь, скажи мне. | Мягкое «жду ответа».
+Sin prisa. | Не срочно. | Снимает напряжение.
+Perfecto, pues nos vemos el jueves. | Отлично, тогда до четверга. | Закрытие договорённости.
+
+#tienda 1
+¿Me pones un café con leche? | Мне кофе с молоком, пожалуйста. | ¿Me pones...? — как заказывают в баре в Испании.
+Para mí, una caña. | Мне маленькое пиво. | caña = бокал разливного пива
+¿Qué me recomiendas? | Что посоветуешь? | Работает везде.
+¿Cuánto es? | Сколько с меня? | В баре и магазине.
+¿Puedo pagar con tarjeta? | Можно заплатить картой? | Иногда спрашивают наоборот: ¿Efectivo o tarjeta?
+¿Me cobras, por favor? | Посчитаешь, пожалуйста? | Так просят счёт в баре. Не «la cuenta» — скорее это.
+Solo estoy mirando, gracias. | Я просто смотрю, спасибо. | В магазине одежды.
+¿Tenéis esto en otra talla? | У вас есть это другого размера? | talla = размер одежды
+Es para llevar. | С собой. | В кафе. Ответ на «¿Para tomar aquí o para llevar?»
+Aquí tiene. | Вот, держите. | Когда что-то передаёшь.
+Nada más, gracias. | Больше ничего, спасибо. | Закрывает заказ.
+#tienda 2
+¿Me lo puedes poner en una bolsa? | Можешь положить в пакет? | bolsa = пакет
+¿Esto lleva gluten? | Тут есть глютен? | llevar = содержать (о еде)
+¿Me lo puedes cambiar? | Можешь мне это поменять? | О возврате товара.
+Creo que me has cobrado de más. | Кажется, вы с меня взяли лишнее. | cobrar de más = взять лишнего
+¿Hasta qué hora estáis abiertos? | До скольки вы работаете? | abierto = открыто
+¿Tenéis mesa para dos? | У вас есть столик на двоих? | В ресторане.
+La cuenta, cuando puedas. | Счёт, когда сможешь. | Вежливо и по-местному.
+
+#gestion 1
+Tengo cita a las diez. | У меня запись на десять. | Первое, что говоришь на стойке.
+Vengo por lo de la cita previa. | Я по поводу записи. | lo de = «то, что касается»
+¿Qué documentos necesito? | Какие документы мне нужны? | Спрашивай заранее.
+¿Dónde tengo que firmar? | Где мне нужно подписать? | firmar = подписывать
+¿Cuánto tarda? | Сколько это займёт? | tardar = занимать время
+Creo que hay un error. | Кажется, тут ошибка. | Мягко и достаточно твёрдо.
+No me ha llegado nada. | Мне ничего не пришло. | О письме, документе, посылке.
+¿Con quién tengo que hablar? | С кем мне нужно поговорить? | Когда тебя футболят.
+Me duele aquí. | У меня болит здесь. | У врача, с жестом.
+Llevo tres días así. | Так уже три дня. | llevar + время + так
+¿Necesito receta? | Нужен рецепт? | receta = рецепт врача
+Soy alérgico a la penicilina. | У меня аллергия на пенициллин. | Женщина: alérgica
+#gestion 2
+¿Me puede explicar esto otra vez, más despacio? | Можете объяснить это ещё раз, помедленнее? | В любом окне.
+¿Esto lo puedo hacer por internet? | Это можно сделать через интернет? | Часто ответ «да» — и это спасает.
+¿Me da un justificante? | Дадите справку/подтверждение? | justificante — важное слово в Испании.
+Es que no entiendo bien el papeleo. | Я просто плохо понимаю бумажную волокиту. | papeleo = бюрократия
+¿Hay que pedir cita previa? | Нужно записываться заранее? | cita previa — без неё в Испании почти никуда.
+Se me ha estropeado el internet. | У меня сломался интернет. | estropearse = ломаться
+¿Cuándo puede venir el técnico? | Когда может прийти мастер? | técnico = мастер, специалист
+Vengo a hacer el empadronamiento. | Я пришёл сделать прописку. | empadronamiento — базовый испанский документ.
+`;
+
+/* ============================================================
+   КОНСТРУКТОРЫ. Это не грамматика ради грамматики: 15 рамок,
+   в которые подставляются слова. Они закрывают ~70% бытовой речи.
+   ============================================================ */
+const PATTERNS = [
+  { frame: "¿Me puedes + [инфинитив]?",
+    ru: "Можешь мне ...?",
+    note: "Универсальная просьба. На «вы»: ¿Me puede...?",
+    fills: [
+      ["¿Me puedes ayudar?", "Можешь мне помочь?"],
+      ["¿Me puedes repetir eso?", "Можешь мне это повторить?"],
+      ["¿Me puedes decir dónde está?", "Можешь мне сказать, где это?"],
+      ["¿Me puedes llamar luego?", "Можешь мне позвонить позже?"],
+      ["¿Me puedes enviar la dirección?", "Можешь прислать мне адрес?"]
+    ]},
+  { frame: "¿Puedo + [инфинитив]?",
+    ru: "Можно мне ...?",
+    note: "Спрашиваешь разрешение для себя.",
+    fills: [
+      ["¿Puedo pagar con tarjeta?", "Можно заплатить картой?"],
+      ["¿Puedo pasar?", "Можно пройти?"],
+      ["¿Puedo preguntarte una cosa?", "Можно у тебя кое-что спросить?"],
+      ["¿Puedo dejarlo aquí?", "Можно оставить это здесь?"]
+    ]},
+  { frame: "Quería + [инфинитив]",
+    ru: "Я хотел бы ...",
+    note: "Форма прошедшего вместо quiero делает просьбу вежливой. Испанцы так и говорят в магазинах и по телефону.",
+    fills: [
+      ["Quería pedir cita.", "Я хотел бы записаться."],
+      ["Quería preguntar una cosa.", "Я хотел бы кое-что спросить."],
+      ["Quería cambiar la hora.", "Я хотел бы поменять время."],
+      ["Quería hablar con el responsable.", "Я хотел бы поговорить с ответственным."]
+    ]},
+  { frame: "¿Sabes si + [обычная фраза]?",
+    ru: "Не знаешь, ...?",
+    note: "Самый мягкий способ спросить незнакомого человека на улице.",
+    fills: [
+      ["¿Sabes si está abierto?", "Не знаешь, открыто ли?"],
+      ["¿Sabes si pasa por aquí el 27?", "Не знаешь, 27-й тут проходит?"],
+      ["¿Sabes si hay una farmacia cerca?", "Не знаешь, есть ли рядом аптека?"],
+      ["¿Sabes si hoy trabajan?", "Не знаешь, они сегодня работают?"]
+    ]},
+  { frame: "Tengo que + [инфинитив]",
+    ru: "Мне надо ...",
+    note: "Личная обязанность. Hay que — безличная («надо вообще»).",
+    fills: [
+      ["Tengo que irme.", "Мне надо идти."],
+      ["Tengo que trabajar.", "Мне надо работать."],
+      ["Tengo que pedir cita.", "Мне надо записаться."],
+      ["Hay que pedir cita previa.", "Надо записываться заранее."]
+    ]},
+  { frame: "Acabo de + [инфинитив]",
+    ru: "Я только что ...",
+    note: "Заменяет целое прошедшее время. Очень частая конструкция.",
+    fills: [
+      ["Acabo de llegar.", "Я только что пришёл."],
+      ["Acabo de hablar con él.", "Я только что с ним говорил."],
+      ["Acabo de verlo.", "Я только что это видел."],
+      ["Acabo de salir de casa.", "Я только что вышел из дома."]
+    ]},
+  { frame: "Estoy + [герундий: -ando / -iendo]",
+    ru: "Я сейчас ...",
+    note: "Прямо в этот момент. hablar → hablando, comer → comiendo.",
+    fills: [
+      ["Estoy trabajando.", "Я работаю (сейчас)."],
+      ["Estoy aprendiendo español.", "Я учу испанский."],
+      ["Estoy esperando a un amigo.", "Я жду друга."],
+      ["Estoy llegando.", "Я уже подхожу."]
+    ]},
+  { frame: "Voy a + [инфинитив]",
+    ru: "Я собираюсь / я сейчас ...",
+    note: "Твоё будущее время на ближайший год. Настоящего будущего можно вообще не учить.",
+    fills: [
+      ["Voy a llamarte luego.", "Я тебе позвоню позже."],
+      ["Voy a pensarlo.", "Я подумаю об этом."],
+      ["Voy a preguntar.", "Я спрошу."],
+      ["¿Vas a venir?", "Ты придёшь?"]
+    ]},
+  { frame: "Me gustaría + [инфинитив]",
+    ru: "Мне бы хотелось ...",
+    note: "Вежливее, чем quiero. В официальных ситуациях.",
+    fills: [
+      ["Me gustaría hablar con usted.", "Мне бы хотелось с вами поговорить."],
+      ["Me gustaría cambiar la cita.", "Мне бы хотелось перенести запись."],
+      ["Me gustaría mejorar mi español.", "Мне бы хотелось улучшить свой испанский."]
+    ]},
+  { frame: "Llevo + [время] + [герундий]",
+    ru: "Я уже [столько-то] делаю ...",
+    note: "В русском «уже два года живу» — в испанском именно llevo. Без него звучишь как учебник.",
+    fills: [
+      ["Llevo dos años viviendo aquí.", "Я уже два года тут живу."],
+      ["Llevo media hora esperando.", "Я уже полчаса жду."],
+      ["Llevo poco tiempo estudiando español.", "Я недавно начал учить испанский."],
+      ["Llevo tres días con dolor de cabeza.", "У меня уже три дня болит голова."]
+    ]},
+  { frame: "Es que + [объяснение]",
+    ru: "Дело в том, что ...",
+    note: "Испанцы объясняются и оправдываются через es que. Приклей к любому отказу или извинению.",
+    fills: [
+      ["Es que no te he entendido.", "Дело в том, что я тебя не понял."],
+      ["Es que llevo prisa.", "Дело в том, что я тороплюсь."],
+      ["Es que no hablo bien español.", "Дело в том, что я плохо говорю по-испански."],
+      ["Es que hoy no puedo.", "Дело в том, что сегодня я не могу."]
+    ]},
+  { frame: "¿Te importa si + [настоящее время]?",
+    ru: "Не против, если ...?",
+    note: "Максимально вежливая просьба разрешить.",
+    fills: [
+      ["¿Te importa si me siento aquí?", "Не против, если я тут сяду?"],
+      ["¿Te importa si abro la ventana?", "Не против, если я открою окно?"],
+      ["¿Le importa si le llamo mañana?", "Вы не против, если я позвоню завтра?"]
+    ]},
+  { frame: "Se me ha + [причастие]",
+    ru: "У меня (само собой) ...",
+    note: "Испанский способ снять с себя вину. Не «я забыл», а «мне забылось».",
+    fills: [
+      ["Se me ha olvidado.", "Я забыл."],
+      ["Se me ha roto el móvil.", "У меня сломался телефон."],
+      ["Se me ha pasado la parada.", "Я проехал остановку."],
+      ["Se me ha hecho tarde.", "Я припозднился."]
+    ]},
+  { frame: "Me va bien / no me va bien",
+    ru: "Мне подходит / не подходит",
+    note: "Про время и договорённости. Синоним: me viene bien.",
+    fills: [
+      ["El martes me va bien.", "Вторник мне подходит."],
+      ["Esa hora no me va bien.", "Это время мне не подходит."],
+      ["¿Te viene bien a las seis?", "Тебе подходит в шесть?"]
+    ]},
+  { frame: "¿Cómo se dice / se escribe / se llama...?",
+    ru: "Как говорится / пишется / называется...?",
+    note: "Безличное se — твой главный инструмент, чтобы выяснять слова прямо в разговоре.",
+    fills: [
+      ["¿Cómo se dice esto en español?", "Как это сказать по-испански?"],
+      ["¿Cómo se escribe tu nombre?", "Как пишется твоё имя?"],
+      ["¿Cómo se llama esto?", "Как это называется?"],
+      ["¿Aquí se puede aparcar?", "Тут можно парковаться?"]
+    ]}
+];
+
+/* ============================================================
+   ДИАЛОГИ. Ты играешь роль TÚ: реплики собеседника звучат,
+   твои — скрыты, пока не ответишь вслух.
+   ============================================================ */
+const DIALOGS = [
+  { id: "d1", title: "En la calle: te preguntan", ru: "На улице: спрашивают тебя",
+    ctx: "Тётушка на улице ищет аптеку. Ты не знаешь точно, но не сбегаешь.",
+    lines: [
+      { who: "A", es: "Perdona, guapo, ¿sabes si hay una farmacia por aquí cerca?", ru: "Извини, дорогой, не знаешь, есть тут рядом аптека?" },
+      { who: "TU", es: "Pues... creo que sí, pero no estoy seguro.", ru: "Ну... кажется, да, но я не уверен." },
+      { who: "A", es: "¿Y sabes más o menos dónde?", ru: "А примерно знаешь где?" },
+      { who: "TU", es: "Creo que es por allí, todo recto. Espera, que lo miro en el móvil.", ru: "Кажется, туда, всё время прямо. Погоди, посмотрю в телефоне." },
+      { who: "A", es: "Ay, muchas gracias, muy amable.", ru: "Ой, большое спасибо, очень любезно." },
+      { who: "TU", es: "Sí, aquí está: a cinco minutos andando, a la derecha.", ru: "Да, вот: пять минут пешком, направо." },
+      { who: "A", es: "Perfecto. ¡Que tengas un buen día!", ru: "Отлично. Хорошего дня!" },
+      { who: "TU", es: "Igualmente, hasta luego.", ru: "Взаимно, до свидания." }
+    ]},
+  { id: "d2", title: "En la calle: preguntas tú", ru: "На улице: спрашиваешь ты",
+    ctx: "Тебе надо на вокзал. Начни с Perdona и не бойся переспросить.",
+    lines: [
+      { who: "TU", es: "Perdona, ¿te puedo preguntar una cosa?", ru: "Извини, можно у тебя спросить?" },
+      { who: "A", es: "Claro, dime.", ru: "Конечно, говори." },
+      { who: "TU", es: "¿Cómo llego a la estación? ¿Está lejos?", ru: "Как добраться до вокзала? Это далеко?" },
+      { who: "A", es: "Qué va, está aquí al lado. Sigues todo recto y en el semáforo giras a la izquierda.", ru: "Да нет, тут рядом. Идёшь прямо, а на светофоре поворачиваешь налево." },
+      { who: "TU", es: "Perdona, más despacio, por favor. ¿En el semáforo a la izquierda?", ru: "Извини, помедленнее, пожалуйста. На светофоре налево?" },
+      { who: "A", es: "Eso es. A la izquierda y ya la ves.", ru: "Именно. Налево — и ты её уже видишь." },
+      { who: "TU", es: "Vale, ya lo entiendo. Muchas gracias, muy amable.", ru: "Ясно, теперь понял. Большое спасибо, очень любезно." },
+      { who: "A", es: "De nada, hasta luego.", ru: "Не за что, до свидания." }
+    ]},
+  { id: "d3", title: "En el ascensor", ru: "В лифте с соседкой",
+    ctx: "Классический испанский лифтовый разговор на 20 секунд. Всё дело в погоде.",
+    lines: [
+      { who: "A", es: "¡Buenas!", ru: "Здравствуйте!" },
+      { who: "TU", es: "¡Buenas! ¿Qué tal?", ru: "Здравствуйте! Как дела?" },
+      { who: "A", es: "Aquí andamos. ¡Qué calor hace hoy, eh!", ru: "Да вот, потихоньку. Ну и жара сегодня, а!" },
+      { who: "TU", es: "Uf, sí. Menudo día.", ru: "Уф, да. Ну и денёк." },
+      { who: "A", es: "¿A qué piso vas?", ru: "Тебе на какой этаж?" },
+      { who: "TU", es: "Al cuarto, gracias.", ru: "На четвёртый, спасибо." },
+      { who: "A", es: "Tú eres el nuevo, ¿no? ¿De dónde eres?", ru: "Ты новенький, да? Откуда ты?" },
+      { who: "TU", es: "Sí, soy de Rusia, pero llevo dos años aquí. Trabajo en remoto, desde casa.", ru: "Да, я из России, но живу тут два года. Работаю удалённо, из дома." },
+      { who: "A", es: "Ah, qué bien. Pues nada, bienvenido. ¡Hasta luego!", ru: "А, здорово. Ну что ж, добро пожаловать. До скорого!" },
+      { who: "TU", es: "Gracias, igualmente. ¡Hasta luego!", ru: "Спасибо, взаимно. До скорого!" }
+    ]},
+  { id: "d4", title: "Llamada: pedir cita en el médico", ru: "Звонок: запись к врачу",
+    ctx: "Телефон — самое страшное. Начни с признания, что учишь язык, и всё пойдёт легче.",
+    lines: [
+      { who: "A", es: "Centro de salud, ¿dígame?", ru: "Поликлиника, слушаю вас?" },
+      { who: "TU", es: "Hola, buenos días. Llamo para pedir cita con el médico.", ru: "Здравствуйте, добрый день. Звоню записаться к врачу." },
+      { who: "A", es: "Muy bien. ¿Me dice su nombre y su número de tarjeta sanitaria?", ru: "Хорошо. Назовёте ваше имя и номер медкарты?" },
+      { who: "TU", es: "Perdone, ¿me lo puede repetir más despacio? Es que estoy aprendiendo español.", ru: "Извините, повторите помедленнее? Дело в том, что я учу испанский." },
+      { who: "A", es: "Sin problema. Su nombre, por favor.", ru: "Без проблем. Ваше имя, пожалуйста." },
+      { who: "TU", es: "Maxim. Se escribe: eme, a, equis, i, eme.", ru: "Максим. Пишется по буквам: M-A-X-I-M." },
+      { who: "A", es: "Perfecto. Tengo hueco el martes a las nueve y media.", ru: "Отлично. Есть окно во вторник в девять тридцать." },
+      { who: "TU", es: "Un momento, que lo apunto. ¿El martes a las nueve y media? ¿Podría ser por la tarde?", ru: "Секунду, я запишу. Во вторник в девять тридцать? А можно во второй половине дня?" },
+      { who: "A", es: "Por la tarde tengo el jueves a las cinco.", ru: "После обеда есть четверг в пять." },
+      { who: "TU", es: "El jueves me va bien. Entonces, si le he entendido bien: jueves a las cinco.", ru: "Четверг мне подходит. Значит, если я правильно понял: четверг в пять." },
+      { who: "A", es: "Correcto. Queda usted citado.", ru: "Верно. Вы записаны." },
+      { who: "TU", es: "Muy amable, muchas gracias. Hasta luego.", ru: "Очень любезно, большое спасибо. До свидания." }
+    ]},
+  { id: "d5", title: "Llamada: el internet no va", ru: "Звонок: не работает интернет",
+    ctx: "Разговор с оператором. Твоя цель — не понять всё, а добиться мастера и получить письмо.",
+    lines: [
+      { who: "A", es: "Atención al cliente, buenos días, ¿en qué le puedo ayudar?", ru: "Служба поддержки, добрый день, чем могу помочь?" },
+      { who: "TU", es: "Buenos días. Llamo porque se me ha estropeado el internet.", ru: "Добрый день. Звоню, потому что у меня сломался интернет." },
+      { who: "A", es: "¿Desde cuándo tiene el problema?", ru: "С какого времени проблема?" },
+      { who: "TU", es: "Llevo dos días así.", ru: "Уже два дня так." },
+      { who: "A", es: "Vale. ¿Ha probado a reiniciar el router desconectándolo treinta segundos?", ru: "Хорошо. Вы пробовали перезагрузить роутер, отключив его на тридцать секунд?" },
+      { who: "TU", es: "Perdone, no le he entendido bien. ¿Me lo puede repetir más despacio?", ru: "Извините, я не совсем понял. Повторите помедленнее?" },
+      { who: "A", es: "Claro. Que si ha apagado y encendido el router.", ru: "Конечно. Выключали и включали ли вы роутер." },
+      { who: "TU", es: "Ah, vale. Sí, lo he hecho y sigue igual.", ru: "А, ясно. Да, я это делал, и всё так же." },
+      { who: "A", es: "Entonces le mando un técnico.", ru: "Тогда я отправлю к вам мастера." },
+      { who: "TU", es: "¿Cuándo puede venir el técnico?", ru: "Когда может прийти мастер?" },
+      { who: "A", es: "Mañana entre las diez y las dos.", ru: "Завтра между десятью и двумя." },
+      { who: "TU", es: "Perfecto. ¿Me lo puede confirmar por email, por favor?", ru: "Отлично. Можете подтвердить по почте, пожалуйста?" },
+      { who: "A", es: "Se lo envío ahora mismo.", ru: "Отправляю прямо сейчас." },
+      { who: "TU", es: "Muy amable. Muchas gracias, hasta luego.", ru: "Очень любезно. Большое спасибо, до свидания." }
+    ]},
+  { id: "d6", title: "Llamada de trabajo: mover una reunión", ru: "Рабочий звонок: перенести встречу",
+    ctx: "На «ты», с коллегой или клиентом. Коротко, по делу, без извинений на три абзаца.",
+    lines: [
+      { who: "TU", es: "Hola, Carlos. Oye, una cosa: te llamo por el tema de la reunión.", ru: "Привет, Карлос. Слушай, такое дело: звоню по поводу встречи." },
+      { who: "A", es: "Dime, ¿qué pasa?", ru: "Говори, что случилось?" },
+      { who: "TU", es: "Es que se me ha complicado el día. ¿Podemos moverla a otra hora?", ru: "Дело в том, что у меня день не задался. Можем перенести на другое время?" },
+      { who: "A", es: "Sin problema. ¿Qué día te viene bien?", ru: "Без проблем. Какой день тебе подходит?" },
+      { who: "TU", es: "¿Te viene bien el jueves a las diez?", ru: "Тебе подходит четверг в десять?" },
+      { who: "A", es: "El jueves a las diez lo tengo pillado. ¿Y a las doce?", ru: "Четверг в десять у меня занят. А в двенадцать?" },
+      { who: "TU", es: "A las doce me va bien. Entonces quedamos así.", ru: "В двенадцать мне подходит. Тогда так и договорились." },
+      { who: "A", es: "Genial. Te mando la invitación.", ru: "Отлично. Пришлю тебе приглашение." },
+      { who: "TU", es: "Perfecto. Te paso los datos por correo antes. Gracias, Carlos.", ru: "Отлично. Я до этого скину тебе данные на почту. Спасибо, Карлос." },
+      { who: "A", es: "Nada, hombre. Hasta el jueves.", ru: "Да брось. До четверга." }
+    ]},
+  { id: "d7", title: "En el bar", ru: "В баре",
+    ctx: "Заказ в испанском баре — это ¿Me pones...? и никаких длинных вежливостей.",
+    lines: [
+      { who: "A", es: "¡Buenas! ¿Qué te pongo?", ru: "Здравствуйте! Что вам налить?" },
+      { who: "TU", es: "¿Me pones un café con leche, por favor?", ru: "Кофе с молоком, пожалуйста?" },
+      { who: "A", es: "¿Algo de comer?", ru: "Что-нибудь поесть?" },
+      { who: "TU", es: "¿Qué me recomiendas?", ru: "Что посоветуешь?" },
+      { who: "A", es: "La tortilla está recién hecha.", ru: "Тортилья только что приготовлена." },
+      { who: "TU", es: "Pues un pincho de tortilla. Nada más, gracias.", ru: "Тогда кусочек тортильи. Больше ничего, спасибо." },
+      { who: "A", es: "Marchando.", ru: "Сейчас будет." },
+      { who: "TU", es: "¿Me cobras cuando puedas?", ru: "Посчитаешь, когда сможешь?" },
+      { who: "A", es: "Son tres cincuenta.", ru: "Три пятьдесят." },
+      { who: "TU", es: "Aquí tienes. ¡Hasta luego!", ru: "Вот, держи. До свидания!" }
+    ]},
+  { id: "d8", title: "En la parada del bus", ru: "На автобусной остановке",
+    ctx: "Незнакомый человек заговорил первым. Твоя задача — не замолчать.",
+    lines: [
+      { who: "A", es: "Perdona, ¿sabes si este autobús va al centro?", ru: "Извини, не знаешь, этот автобус идёт в центр?" },
+      { who: "TU", es: "Pues... creo que sí, pero no estoy seguro. Yo tampoco soy de aquí.", ru: "Ну... думаю, да, но не уверен. Я тоже не местный." },
+      { who: "A", es: "Ya, es que llevo un rato esperando y no pasa ninguno.", ru: "Ага, я тут уже давно жду, и ни один не проезжает." },
+      { who: "TU", es: "Perdona, ¿me repites la última parte? Es que estoy aprendiendo español.", ru: "Извини, повторишь последнюю часть? Дело в том, что я учу испанский." },
+      { who: "A", es: "Claro. Que llevo mucho tiempo aquí y no viene ningún autobús.", ru: "Конечно. Что я тут уже долго и ни одного автобуса нет." },
+      { who: "TU", es: "Ah, vale, vale. Sí, hoy van con retraso.", ru: "А, понял, понял. Да, сегодня они опаздывают." },
+      { who: "A", es: "Pues sí. Oye, hablas bastante bien, ¿eh?", ru: "И правда. Слушай, ты неплохо говоришь, а?" },
+      { who: "TU", es: "Gracias, muy amable. Poco a poco voy aprendiendo.", ru: "Спасибо, очень любезно. Понемногу учусь." },
+      { who: "A", es: "¡Mira, ya viene! Venga, hasta luego.", ru: "Смотри, уже едет! Ну давай, до свидания." },
+      { who: "TU", es: "¡Hasta luego, que vaya bien!", ru: "До свидания, всего хорошего!" }
+    ]}
+];
+/* ===================== ХРАНИЛИЩЕ ===================== */
+const MEM = {};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v===null? (k in MEM? MEM[k]:null) : v; }catch(e){ return k in MEM? MEM[k]:null; } },
+  set(k,v){ MEM[k]=v; try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const KEY = 'espanol-a-diario-v1';
+const today = () => new Date().toISOString().slice(0,10);
+const nowTs = () => Date.now();
+const DAY = 86400000;
+
+let S = {
+  cards:{}, days:{}, streak:0, lastDay:null, dialogs:{}, totalMin:0,
+  set:{ rate:0.92, voice:'', dailyNew:6, drillSec:5, hardMode:false }
+};
+function load(){
+  try{ const raw = store.get(KEY); if(raw){ const p = JSON.parse(raw); S = Object.assign(S,p); S.set = Object.assign({rate:0.92,voice:'',dailyNew:6,drillSec:5,hardMode:false}, p.set||{}); } }catch(e){}
+}
+function save(){ try{ store.set(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ===================== ДАННЫЕ ===================== */
+const CATS = {
+  core:   {name:'Спасательный круг', icon:'🛟', desc:'Не понял, повтори, помедленнее — фразы, которые снимают ступор'},
+  calle:  {name:'Улица и люди',      icon:'🚶', desc:'Соседи, прохожие, очередь, лифт, дорога'},
+  tel:    {name:'Телефон и дела',    icon:'📞', desc:'Звонки, запись, договориться, перенести'},
+  tienda: {name:'Магазин и бар',     icon:'☕️', desc:'Заказ, покупка, счёт'},
+  gestion:{name:'Врач и бумаги',     icon:'🏥', desc:'Приём, документы, поломки, услуги'},
+  patron: {name:'Конструкторы',      icon:'🧩', desc:'Готовые рамки, в которые подставляются любые слова'}
+};
+
+function parseDeck(){
+  const out = []; let cat='core', lvl=1;
+  PHRASES.trim().split('\n').forEach(line=>{
+    const l = line.trim(); if(!l) return;
+    if(l[0]==='#'){ const p = l.slice(1).split(/\s+/); cat=p[0]; lvl=parseInt(p[1])||1; return; }
+    const parts = l.split('|').map(s=>s.trim());
+    if(parts.length<2 || !parts[0] || !parts[1]) return;
+    out.push({ id:'p'+out.length, es:parts[0], ru:parts[1], note:parts[2]||'', cat, lvl });
+  });
+  PATTERNS.forEach((pt,i)=>{
+    pt.fills.forEach((f,j)=>{
+      out.push({ id:'k'+i+'_'+j, es:f[0], ru:f[1], note:'Конструктор: '+pt.frame, cat:'patron', lvl: i<8?2:3 });
+    });
+  });
+  return out;
+}
+let DECK = [], BYID = {}, ORDER = [];
+function buildDeck(){
+  DECK = parseDeck();
+  (S.custom||[]).forEach((c,i)=>{
+    DECK.push({ id:'c'+i, es:c.es, ru:c.ru, note:c.note||'Своя фраза', cat:c.cat||'core', lvl:1 });
+  });
+  const uniq = {}; DECK = DECK.filter(c=>{ const k=c.es.trim(); if(uniq[k]) return false; uniq[k]=1; return true; });
+  BYID = {}; DECK.forEach(c=>BYID[c.id]=c);
+  DECK.forEach((c,i)=>{
+    const catW = {core:0, calle:1, tel:1, patron:2, tienda:3, gestion:3}[c.cat];
+    c.prio = (c.id[0]==='c'? 0 : c.lvl*10 + catW) + i/10000;
+  });
+  ORDER = DECK.slice().sort((a,b)=>a.prio-b.prio);
+}
+
+/* ===================== SRS (SM-2, адаптированный) ===================== */
+function st(id){
+  if(!S.cards[id]) S.cards[id] = { ef:2.5, iv:0, due:0, reps:0, lapses:0, seen:0, ok:0 };
+  return S.cards[id];
+}
+function isNew(id){ return !S.cards[id] || S.cards[id].reps===0; }
+function isDue(id){ const c=S.cards[id]; return c && c.reps>0 && c.due<=nowTs(); }
+function dueList(){ return ORDER.filter(c=>isDue(c.id)); }
+function seenList(){ return ORDER.filter(c=>S.cards[c.id] && S.cards[c.id].reps>0); }
+function newList(n){ return ORDER.filter(c=>isNew(c.id)).slice(0,n); }
+
+// grade: 0 не смог | 1 с трудом | 2 нормально | 3 легко
+function grade(id, g){
+  const c = st(id); c.seen++;
+  if(g>=2) c.ok++;
+  if(g===0){
+    c.lapses++; c.reps = Math.max(1,c.reps); c.iv = 0;
+    c.ef = Math.max(1.3, c.ef-0.2);
+    c.due = nowTs() + 60*1000;           // вернётся в этой же сессии
+  } else {
+    c.reps++;
+    c.ef = Math.max(1.3, Math.min(2.8, c.ef + (0.1 - (3-g)*(0.08 + (3-g)*0.02))));
+    if(c.iv===0) c.iv = (g===1?1:(g===2?2:4));
+    else if(c.iv===1) c.iv = (g===1?2:(g===2?3:6));
+    else c.iv = Math.round(c.iv * c.ef * (g===1?0.7:(g===3?1.3:1)));
+    c.iv = Math.min(c.iv, 210);
+    c.due = nowTs() + c.iv*DAY;
+  }
+  markActivity(1);
+  save();
+}
+function markActivity(reviews){
+  const t = today();
+  if(!S.days[t]) S.days[t] = {rev:0, min:0, sess:0};
+  S.days[t].rev += reviews;
+  if(S.lastDay !== t){
+    const y = new Date(Date.now()-DAY).toISOString().slice(0,10);
+    S.streak = (S.lastDay === y) ? S.streak+1 : 1;
+    S.lastDay = t;
+  }
+  paintChrome();
+}
+
+/* ===================== ОЗВУЧКА ===================== */
+let VOICES = [], VOICE = null;
+function pickVoice(){
+  VOICES = (window.speechSynthesis ? speechSynthesis.getVoices() : []) || [];
+  const es = VOICES.filter(v=>/^es/i.test(v.lang));
+  if(S.set.voice){ VOICE = VOICES.find(v=>v.voiceURI===S.set.voice) || null; }
+  if(!VOICE) VOICE = es.find(v=>/es[-_]ES/i.test(v.lang) && /(Mónica|Monica|Jorge|Marisol|Google)/i.test(v.name))
+                  || es.find(v=>/es[-_]ES/i.test(v.lang)) || es[0] || null;
+}
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = ()=>{ pickVoice(); }; pickVoice(); }
+let ttsUnlocked = false;
+function unlockTTS(){
+  if(ttsUnlocked || !window.speechSynthesis) return;
+  try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); ttsUnlocked = true; }catch(e){}
+}
+document.addEventListener('touchend', unlockTTS, {once:true, passive:true});
+document.addEventListener('click', unlockTTS, {once:true});
+
+function say(text, rate){
+  if(!window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-ES'; if(VOICE) u.voice = VOICE;
+    u.rate = rate || S.set.rate; u.pitch = 1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sayTwice(text){ say(text); setTimeout(()=>say(text, Math.min(1.15,(S.set.rate||0.92)+0.15)), Math.max(1400, text.length*75)); }
+
+/* ===================== РАСПОЗНАВАНИЕ РЕЧИ ===================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const srAvailable = !!SR;
+function norm(s){
+  return s.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[¿?¡!.,;:()"'…—-]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function similarity(a,b){
+  const A=norm(a).split(' '), B=norm(b).split(' ');
+  const m=A.length, n=B.length, d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=0;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(A[i-1]===B[j-1]?0:1));
+  return Math.max(0, Math.round((1 - d[m][n]/Math.max(m,n,1))*100));
+}
+function listen(target, box){
+  if(!srAvailable){ box.innerHTML = '<div class="sr">Распознавание речи есть только в Chrome / Safari. Проверь себя сам: скажи вслух и сравни с образцом.</div>'; return; }
+  const r = new SR(); r.lang='es-ES'; r.interimResults=false; r.maxAlternatives=3;
+  box.innerHTML = '<div class="sr">🎙 Говори… (по-испански, вслух)</div>';
+  r.onresult = e=>{
+    let best = 0, heard = '';
+    for(let i=0;i<e.results[0].length;i++){
+      const t = e.results[0][i].transcript, s = similarity(t,target);
+      if(s>best){ best=s; heard=t; }
+    }
+    const cls = best>=80?'ok':(best>=55?'':'no');
+    box.innerHTML = '<div class="sr '+cls+'"><b>'+best+'%</b> совпадение<br><span class="muted">услышано: '+heard+'</span></div>';
+  };
+  r.onerror = ev=>{ box.innerHTML = '<div class="sr no">Микрофон недоступен ('+ev.error+'). Открой файл в Chrome и разреши доступ.</div>'; };
+  r.onend = ()=>{ if(box.textContent.indexOf('Говори')>-1) box.innerHTML='<div class="sr">Ничего не услышал. Попробуй ещё раз.</div>'; };
+  try{ r.start(); }catch(e){}
+}
+/* ===================== РОУТЕР ===================== */
+const TABS = [
+  {id:'hoy',      ic:'🎯', name:'Сегодня'},
+  {id:'repaso',   ic:'🃏', name:'Карточки'},
+  {id:'drill',    ic:'⚡️', name:'Дрилл'},
+  {id:'dialogos', ic:'💬', name:'Диалоги'},
+  {id:'frases',   ic:'📚', name:'Фразы'},
+  {id:'progreso', ic:'📈', name:'Прогресс'}
+];
+let TAB = 'hoy';
+function go(t){ TAB = t; window.scrollTo(0,0); render(); }
+function paintChrome(){
+  const d = dueList().length;
+  document.getElementById('streakChip').innerHTML = '🔥 <b>'+(S.streak||0)+'</b> дн.';
+  document.getElementById('nav').innerHTML = TABS.map(t=>
+    '<button class="'+(TAB===t.id?'on':'')+'" onclick="go(\''+t.id+'\')"><span class="ic">'+t.ic+'</span>'+t.name+
+    (t.id==='repaso' && d ? '<span class="badge">'+d+'</span>' : '')+'</button>').join('');
+}
+function render(){
+  paintChrome();
+  const el = document.getElementById('app');
+  el.className = 'fade';
+  el.innerHTML = ({hoy:viewHoy, repaso:viewRepaso, drill:viewDrill, dialogos:viewDialogos,
+                   frases:viewFrases, progreso:viewProgreso, ajustes:viewAjustes}[TAB] || viewHoy)();
+  void el.offsetWidth;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function q(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+
+/* ===================== СЕССИЯ ДНЯ ===================== */
+let SES = null;
+function buildSession(){
+  const steps = [];
+  const seen = seenList();
+  const due  = dueList();
+  const fresh = newList(S.set.dailyNew);
+
+  // 1. Разогрев — узнавание на слух, то что уже знаешь
+  const warm = seen.filter(c=>st(c.id).reps>1).sort(()=>Math.random()-0.5).slice(0,4);
+  if(warm.length){
+    steps.push({type:'intro', k:'warm', t:'Разогрев', s:'Слушаешь испанский и понимаешь. Ничего произносить не надо — просто настройся на язык.'});
+    warm.forEach(c=>steps.push({type:'listen', card:c}));
+  }
+  // 2. Новые чанки
+  if(fresh.length){
+    steps.push({type:'intro', k:'new', t:'Новые фразы', s:'Каждую произноси вслух минимум два раза. Вслух — обязательно, про себя не считается.'});
+    fresh.forEach(c=>steps.push({type:'learn', card:c}));
+    fresh.forEach(c=>steps.push({type:'recall', card:c, first:true}));
+  }
+  // 3. Повторение по интервалам
+  if(due.length){
+    const d = due.slice(0,22);
+    steps.push({type:'intro', k:'rev', t:'Повторение', s:'Видишь русский — сразу говоришь испанский вслух. Не читаешь глазами: говоришь.'});
+    d.forEach(c=>steps.push({type:'recall', card:c}));
+  }
+  // 4. Антиступор
+  let pool = seen.filter(c=>st(c.id).ok>=1);
+  if(pool.length < 3) pool = pool.concat(fresh);   // в первые дни гоняем то, что взяли только что
+  const dr = pool.sort(()=>Math.random()-0.5).slice(0,8);
+  if(dr.length>=3){
+    steps.push({type:'intro', k:'drill', t:'Антиступор', s:'На ответ '+S.set.drillSec+' секунд. Именно этот навык ломается на улице: не знание, а скорость доступа.'});
+    dr.forEach(c=>steps.push({type:'drill', card:c}));
+  }
+  // 5. Диалог дня
+  const dgIdx = (Object.keys(S.dialogs).length) % DIALOGS.length;
+  steps.push({type:'intro', k:'dlg', t:'Диалог дня', s:'Проиграй сцену целиком, вслух, за себя.'});
+  steps.push({type:'dialog', dialog: DIALOGS[dgIdx]});
+  steps.push({type:'done'});
+  return { steps, i:0, started:Date.now(), rev:0 };
+}
+function startSession(){ SES = buildSession(); go('hoy'); }
+function nextStep(){ if(!SES) return; SES.i++; render(); }
+
+function viewHoy(){
+  if(SES && SES.i < SES.steps.length) return renderStep();
+  const due = dueList().length, fresh = newList(99).length, seen = seenList().length;
+  const t = S.days[today()] || {rev:0};
+  const done = t.rev>0;
+  return `
+  <div class="card">
+    <div class="center">
+      <div class="big-emoji">${done?'🌞':'☕️'}</div>
+      <h3 style="font-size:20px">${done? 'Сегодня ты уже занимался' : 'Сессия на 15–20 минут'}</h3>
+      <p class="sub" style="margin-top:6px">Разогрев → новые фразы → повторение по интервалам → скоростной дрилл → диалог.</p>
+    </div>
+    <div class="kpi" style="margin:16px 0">
+      <div><b>${due}</b><span>повторить</span></div>
+      <div><b>${Math.min(S.set.dailyNew,fresh)}</b><span>новых</span></div>
+      <div><b>${t.rev}</b><span>сегодня</span></div>
+    </div>
+    <button class="btn" onclick="startSession()">${done?'Ещё подход':'Начать занятие'}</button>
+  </div>
+  <div class="card flat">
+    <h3>Как это работает</h3>
+    <p class="sub" style="margin:0">Здесь собрано пять вещей, которые в исследованиях реально двигают разговорный уровень, и выброшено всё остальное.</p>
+    <div style="margin-top:12px">
+      ${[
+        ['🧱','Чанки, а не слова','Ты учишь готовые куски речи целиком. Из отдельных слов предложение приходится собирать на ходу — на это и уходит та секунда, в которой ты зависаешь.'],
+        ['🗣','Продукция, а не узнавание','Основное направление — русский → испанский, вслух. Узнавать чужую речь легко и обманчиво; говорить — совсем другой навык.'],
+        ['⏱','Интервальные повторения','Каждая фраза возвращается ровно в тот момент, когда ты почти её забыл. Это самая проверенная вещь в науке о памяти.'],
+        ['⚡️','Скорость под таймером','Свободная речь — это не «знаю», а «достаю за секунду». Дрилл тренирует именно доступ.'],
+        ['🎭','Готовые сцены','Мозг вспоминает по контексту. Фразы, выученные внутри сцены «лифт» или «звонок в поликлинику», всплывают в лифте и при звонке.']
+      ].map(x=>`<div style="display:flex;gap:11px;margin:11px 0"><div style="font-size:19px">${x[0]}</div><div><div style="font-weight:600;font-size:14.5px">${x[1]}</div><div class="muted" style="margin-top:2px;line-height:1.45">${x[2]}</div></div></div>`).join('')}
+    </div>
+  </div>
+  <div class="card flat">
+    <h3>Что даёт максимум за пределами экрана</h3>
+    <ol class="muted" style="margin:0;padding-left:18px;line-height:1.7">
+      <li><b>Скажи вслух «Estoy aprendiendo español».</b> Одна фраза меняет темп собеседника — испанцы сразу переключаются.</li>
+      <li><b>Проси поправлять.</b> «Corrígeme si digo algo mal» открывает людей и превращает болтовню в урок.</li>
+      <li><b>Один звонок в неделю по-испански.</b> Записаться к врачу, спросить часы работы. Телефон — самый быстрый рост.</li>
+      <li><b>Испанский фон.</b> Радио или подкаст в наушнике во время дел: слух привыкает к скорости раньше, чем ты начнёшь понимать.</li>
+      <li><b>Веди список ступоров.</b> Не смог что-то сказать на улице — запиши по-русски, добавь фразу в раздел «Фразы» вечером.</li>
+    </ol>
+  </div>`;
+}
+
+function stageBar(){
+  const ks = ['warm','new','rev','drill','dlg'];
+  const cur = (()=>{ for(let i=SES.i;i>=0;i--) if(SES.steps[i].type==='intro') return SES.steps[i].k; return ks[0]; })();
+  const present = ks.filter(k=>SES.steps.some(s=>s.k===k));
+  const ci = present.indexOf(cur);
+  const pct = Math.round(SES.i/Math.max(1,SES.steps.length-1)*100);
+  return '<div class="prog"><i style="width:'+pct+'%"></i></div><div class="stages">'+
+    present.map((k,i)=>'<div class="'+(i<ci?'done':(i===ci?'now':''))+'"></div>').join('')+'</div>';
+}
+
+function renderStep(){
+  const s = SES.steps[SES.i];
+  const head = '<div style="margin:6px 0 2px">'+stageBar()+'</div>';
+  if(s.type==='intro') return head+`
+    <div class="card center">
+      <div class="big-emoji">${({warm:'🔥',new:'✨',rev:'🔁',drill:'⚡️',dlg:'💬'})[s.k]}</div>
+      <h3 style="font-size:20px">${s.t}</h3>
+      <p class="sub" style="margin:8px 0 18px">${s.s}</p>
+      <button class="btn" onclick="nextStep()">Поехали</button>
+    </div>`;
+  if(s.type==='done'){
+    const mins = Math.round((Date.now()-SES.started)/60000);
+    const t = S.days[today()]||{rev:0};
+    return `<div class="card center">
+      <div class="big-emoji">🎉</div>
+      <h3 style="font-size:20px">¡Hecho!</h3>
+      <p class="sub">Занятие закончено — ${mins} мин, ${t.rev} ответов. Серия: ${S.streak} дн.</p>
+      <p class="muted" style="margin-bottom:16px">Сегодня хотя бы раз скажи вслух живому человеку что-то из выученного. Это и есть перенос.</p>
+      <div class="row"><button class="btn sec" onclick="SES=null;go('progreso')">Прогресс</button>
+      <button class="btn" onclick="SES=null;render()">Готово</button></div>
+    </div>`;
+  }
+  if(s.type==='learn')  return head+cardLearn(s.card);
+  if(s.type==='recall') return head+cardRecall(s.card);
+  if(s.type==='listen') return head+cardListen(s.card);
+  if(s.type==='drill')  return head+cardDrill(s.card);
+  if(s.type==='dialog') return head+dialogView(s.dialog, true);
+  return '';
+}
+
+/* --- карточка: знакомство --- */
+function cardLearn(c){
+  setTimeout(()=>say(c.es), 250);
+  return `<div class="card">
+    <div><span class="tag">новое</span><span class="tag">${CATS[c.cat].name}</span></div>
+    <div class="es" style="margin-top:10px">${esc(c.es)}</div>
+    <div class="ru">${esc(c.ru)}</div>
+    ${c.note? '<div class="note">'+esc(c.note)+'</div>':''}
+    <div class="row" style="margin-top:16px">
+      <button class="btn sec" onclick="say('${q(c.es)}')">🔊 Ещё раз</button>
+      <button class="btn sec" onclick="say('${q(c.es)}',0.65)">🐢 Медленно</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" onclick="listen('${q(c.es)}', this.closest('.card').querySelector('.srbox'))">🎙 Сказать вслух</button>
+    </div>
+    <div class="srbox"></div>
+    <button class="btn" style="margin-top:12px" onclick="nextStep()">Дальше</button>
+  </div>`;
+}
+/* --- карточка: вспомнить (RU → ES) --- */
+function cardRecall(c){
+  return `<div class="card" id="rc">
+    <div><span class="tag">скажи по-испански</span></div>
+    <div class="es" style="margin-top:10px;color:var(--tx)">${esc(c.ru)}</div>
+    <div id="ans" class="muted" style="margin-top:14px">Произнеси вслух, потом открой ответ.</div>
+    <button class="btn" id="actBtn" style="margin-top:14px" onclick="revealRecall('${c.id}')">Показать ответ</button>
+  </div>`;
+}
+function revealRecall(id){
+  const c = BYID[id]; say(c.es);
+  document.getElementById('ans').innerHTML =
+    '<div class="es sm" style="color:var(--acc2)">'+esc(c.es)+'</div>'+
+    (c.note? '<div class="note">'+esc(c.note)+'</div>':'')+
+    '<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="say(\''+q(c.es)+'\')">🔊</button>'+
+    '<button class="btn ghost" onclick="listen(\''+q(c.es)+'\', document.getElementById(\'srb\'))">🎙 Проверить</button></div>'+
+    '<div id="srb"></div>';
+  document.getElementById('actBtn').outerHTML = '<div class="grades">'+
+    '<button class="g0" onclick="gradeNext(\''+id+'\',0)">Не смог<small>заново</small></button>'+
+    '<button onclick="gradeNext(\''+id+'\',1)">С трудом<small>скоро</small></button>'+
+    '<button onclick="gradeNext(\''+id+'\',2)">Норм<small>дальше</small></button>'+
+    '<button class="g3" onclick="gradeNext(\''+id+'\',3)">Легко<small>нескоро</small></button></div>';
+}
+function gradeNext(id,g){ grade(id,g); if(SES) nextStep(); else render(); }
+
+/* --- карточка: на слух --- */
+function cardListen(c){
+  setTimeout(()=>say(c.es), 300);
+  return `<div class="card" id="rc">
+    <div><span class="tag">только слух</span></div>
+    <div class="center" style="padding:22px 0 6px"><div class="big-emoji">👂</div>
+    <div class="muted">Слушай и пойми смысл. Текста пока нет.</div></div>
+    <div class="row"><button class="btn sec" onclick="say('${q(c.es)}')">🔊 Ещё раз</button>
+    <button class="btn sec" onclick="say('${q(c.es)}',0.65)">🐢 Медленно</button></div>
+    <div id="ans"></div>
+    <button class="btn" id="actBtn" style="margin-top:12px" onclick="revealListen('${c.id}')">Показать текст</button>
+  </div>`;
+}
+function revealListen(id){
+  const c = BYID[id];
+  document.getElementById('ans').innerHTML =
+    '<div class="es sm" style="margin-top:16px">'+esc(c.es)+'</div><div class="ru">'+esc(c.ru)+'</div>';
+  document.getElementById('actBtn').outerHTML = '<div class="row" style="margin-top:12px">'+
+    '<button class="btn sec" onclick="gradeNext(\''+id+'\',1)">Не понял</button>'+
+    '<button class="btn" onclick="gradeNext(\''+id+'\',3)">Понял</button></div>';
+}
+
+/* --- дрилл на скорость --- */
+let DTIMER = null;
+function cardDrill(c){
+  const sec = S.set.drillSec;
+  setTimeout(()=>runRing(sec, ()=>drillReveal(c.id)), 60);
+  return `<div class="card" id="rc">
+    <div><span class="tag">на скорость</span></div>
+    <div class="es" style="margin-top:10px">${esc(c.ru)}</div>
+    <div class="ring" id="ring"><svg width="96" height="96"><circle cx="48" cy="48" r="42" stroke="#232a35" stroke-width="7" fill="none"/>
+    <circle id="rc2" cx="48" cy="48" r="42" stroke="#ff9f45" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="0"/></svg>
+    <div class="t" id="rnum">${sec}</div></div>
+    <div class="center muted">Скажи вслух, не дожидаясь подсказки.</div>
+    <div id="ans"></div>
+    <button class="btn ghost" id="actBtn" style="margin-top:14px" onclick="clearInterval(DTIMER);drillReveal('${c.id}')">Показать сейчас</button>
+  </div>`;
+}
+function runRing(sec, done){
+  clearInterval(DTIMER);
+  const t0 = Date.now(), total = sec*1000;
+  DTIMER = setInterval(()=>{
+    const el = document.getElementById('rc2'), num = document.getElementById('rnum');
+    if(!el){ clearInterval(DTIMER); return; }
+    const p = Math.min(1,(Date.now()-t0)/total);
+    el.setAttribute('stroke-dashoffset', (264*p).toFixed(1));
+    num.textContent = Math.max(0, Math.ceil(sec - p*sec));
+    if(p>=1){ clearInterval(DTIMER); done(); }
+  }, 60);
+}
+function drillReveal(id){
+  clearInterval(DTIMER);
+  const c = BYID[id]; say(c.es);
+  const r = document.getElementById('ring'); if(r) r.style.display='none';
+  document.getElementById('ans').innerHTML =
+    '<div class="es sm center" style="color:var(--acc2);margin-top:6px">'+esc(c.es)+'</div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="say(\''+q(c.es)+'\')">🔊</button>'+
+    '<button class="btn ghost" onclick="listen(\''+q(c.es)+'\', document.getElementById(\'srb\'))">🎙</button></div><div id="srb"></div>';
+  document.getElementById('actBtn').outerHTML =
+    '<div class="row" style="margin-top:12px"><button class="btn sec" onclick="gradeNext(\''+id+'\',0)">Завис</button>'+
+    '<button class="btn" onclick="gradeNext(\''+id+'\',2)">Успел сказать</button></div>';
+}
+/* ===================== ДИАЛОГИ ===================== */
+let DLG = null;
+function openDialog(id){ DLG = {id:id, i:0, shown:false}; go('dialogos'); }
+function dlgNext(){
+  const d = DIALOGS.find(x=>x.id===DLG.id);
+  if(DLG.i < d.lines.length-1){ DLG.i++; DLG.shown=false; }
+  else { DLG.i = d.lines.length; S.dialogs[d.id]=(S.dialogs[d.id]||0)+1; markActivity(2); save(); }
+  render();
+  setTimeout(()=>{ const t=document.getElementById('lastTurn'); if(t) t.scrollIntoView({block:'center',behavior:'smooth'}); }, 40);
+}
+function dlgShow(){ DLG.shown = true; const d=DIALOGS.find(x=>x.id===DLG.id); say(d.lines[DLG.i].es); render(); }
+
+function dialogView(d, inSession){
+  if(!DLG || DLG.id!==d.id) DLG = {id:d.id, i:0, shown:false};
+  const fin = DLG.i >= d.lines.length;
+  let turns = '';
+  d.lines.forEach((L,i)=>{
+    if(i>DLG.i) return;
+    const me = L.who==='TU';
+    const cur = i===DLG.i && !fin;
+    const hide = me && cur && !DLG.shown;
+    turns += '<div class="turn '+(me?'me':'')+'" '+(cur?'id="lastTurn"':'')+'>'+
+      '<div class="av">'+(me?'TÚ':'🗣')+'</div><div class="bub">'+
+      (hide ? '<div class="hidden-line">Твоя реплика: '+esc(L.ru)+'</div>'
+            : '<div class="es">'+esc(L.es)+'</div><div class="ru">'+esc(L.ru)+'</div>'+
+              (me?'':'') ) +
+      (!hide ? '<div style="margin-top:7px"><button class="play" onclick="say(\''+q(L.es)+'\')">🔊</button>'+
+               (me?' <button class="play" onclick="listen(\''+q(L.es)+'\', document.getElementById(\'srd\'))">🎙</button>':'')+'</div>':'')+
+      '</div></div>';
+  });
+  if(!fin){
+    const L = d.lines[DLG.i];
+    if(L.who==='A') setTimeout(()=>say(L.es), 200);
+  }
+  let ctrl;
+  if(fin){
+    ctrl = '<div class="row"><button class="btn sec" onclick="DLG=null;render()">Ещё раз</button>'+
+           (inSession? '<button class="btn" onclick="DLG=null;nextStep()">Дальше</button>'
+                     : '<button class="btn" onclick="DLG=null;go(\'dialogos\')">К списку</button>')+'</div>';
+  } else if(d.lines[DLG.i].who==='TU' && !DLG.shown){
+    ctrl = '<p class="muted center" style="margin:4px 0 10px">Скажи это вслух по-испански, потом открывай.</p>'+
+           '<button class="btn" onclick="dlgShow()">Показать реплику</button>';
+  } else {
+    ctrl = '<button class="btn" onclick="dlgNext()">Дальше</button>';
+  }
+  return '<div class="card"><h3>'+esc(d.title)+'</h3><p class="sub">'+esc(d.ru)+' — '+esc(d.ctx)+'</p>'+
+    '<div class="dlg">'+turns+'</div><div id="srd"></div>'+ctrl+'</div>';
+}
+function viewDialogos(){
+  if(DLG){ const d = DIALOGS.find(x=>x.id===DLG.id); if(d) return '<div style="margin-top:8px"><button class="iconbtn" onclick="DLG=null;render()">← все диалоги</button></div>'+dialogView(d,false); }
+  return '<h2>Диалоги</h2><p class="sub">Ты играешь роль <b>TÚ</b>. Реплики собеседника звучат вслух, твои закрыты — сначала скажи сам.</p>'+
+    '<div class="list">'+DIALOGS.map(d=>{
+      const n = S.dialogs[d.id]||0;
+      return '<div class="li" onclick="openDialog(\''+d.id+'\')"><div class="g"><div class="a">'+esc(d.ru)+'</div>'+
+        '<div class="b">'+esc(d.title)+' · '+d.lines.length+' реплик'+(n?' · пройден '+n+'×':'')+'</div></div>'+
+        '<div style="color:var(--tx3)">'+(n?'✓':'›')+'</div></div>';
+    }).join('')+'</div>';
+}
+
+/* ===================== СВОБОДНОЕ ПОВТОРЕНИЕ ===================== */
+function viewRepaso(){
+  const due = dueList();
+  if(!due.length){
+    const n = newList(99).length;
+    return '<div class="card center"><div class="big-emoji">✅</div><h3>Всё повторено</h3>'+
+      '<p class="sub">Ничего не назрело. Интервальные повторения работают, только если не гнать вперёд — новые фразы лучше брать в дневной сессии.</p>'+
+      '<div class="row"><button class="btn sec" onclick="go(\'drill\')">Дрилл на скорость</button>'+
+      '<button class="btn" onclick="go(\'hoy\')">К занятию</button></div>'+
+      '<p class="muted" style="margin-top:14px">Не изучено ещё '+n+' фраз.</p></div>';
+  }
+  const c = due[0];
+  return '<div class="center muted" style="margin:10px 0 0">осталось '+due.length+'</div>'+cardRecall(c);
+}
+
+/* ===================== ДРИЛЛ ===================== */
+function viewDrill(){
+  const pool = seenList();
+  if(pool.length<3){
+    return '<div class="card center"><div class="big-emoji">⚡️</div><h3>Ещё рано</h3>'+
+      '<p class="sub">Дрилл гоняет то, что ты уже видел. Пройди дневное занятие — и он включится.</p>'+
+      '<button class="btn" onclick="go(\'hoy\')">К занятию</button></div>';
+  }
+  const c = pool[Math.floor(Math.random()*pool.length)];
+  return '<div class="center muted" style="margin:10px 0 0">Скорость доступа · '+S.set.drillSec+' сек · <a href="#" onclick="go(\'ajustes\');return false" style="color:var(--acc)">настроить</a></div>'+cardDrill(c);
+}
+
+/* ===================== ФРАЗЫ ===================== */
+let FQ = '', FCAT = 'all';
+function viewFrases(){
+  const cats = ['all'].concat(Object.keys(CATS));
+  const list = ORDER.filter(c=>{
+    if(FCAT!=='all' && c.cat!==FCAT) return false;
+    if(!FQ) return true;
+    const s = (c.es+' '+c.ru+' '+c.note).toLowerCase();
+    return s.indexOf(FQ.toLowerCase())>-1;
+  });
+  return '<h2>Все фразы</h2><p class="sub">'+DECK.length+' фраз. Нажми на строку — озвучится. Сюда же добавляй то, что не смог сказать на улице.</p>'+
+  '<input type="search" placeholder="Поиск по-русски или по-испански…" value="'+esc(FQ)+'" oninput="FQ=this.value;refreshList()">'+
+  '<div style="margin:10px 0 4px">'+cats.map(k=>'<span class="pill" style="cursor:pointer'+(FCAT===k?';border-color:var(--acc);color:var(--acc)':'')+'" onclick="FCAT=\''+k+'\';render()">'+(k==='all'?'все':CATS[k].icon+' '+CATS[k].name)+'</span>').join('')+'</div>'+
+  (FCAT!=='all'? '<p class="muted" style="margin:0 0 8px">'+CATS[FCAT].desc+'</p>':'')+
+  '<div id="flist">'+phraseList(list)+'</div>'+
+  '<div class="card flat" style="margin-top:18px"><h3>➕ Своя фраза</h3>'+
+  '<p class="muted" style="margin:0 0 6px">Записывай сюда каждый свой ступор: «хотел сказать вот это — не смог». Такие фразы встают в очередь первыми.</p>'+
+  '<label class="f">По-испански</label><input type="text" id="ces" placeholder="Es que se me ha olvidado…">'+
+  '<label class="f">По-русски</label><input type="text" id="cru" placeholder="Дело в том, что я забыл…">'+
+  '<label class="f">Заметка (необязательно)</label><input type="text" id="cno" placeholder="Где пригодится">'+
+  '<button class="btn" style="margin-top:12px" onclick="addCustom()">Добавить в колоду</button></div>';
+}
+function phraseList(list){
+  if(!list.length) return '<p class="muted">Ничего не нашлось.</p>';
+  return '<div class="list">'+list.slice(0,400).map(c=>{
+    const s = S.cards[c.id];
+    const mark = !s||!s.reps ? '' : (s.iv>=21?'🟢':(s.iv>=5?'🟡':'🟠'));
+    return '<div class="li" onclick="say(\''+q(c.es)+'\')"><div class="g"><div class="a">'+esc(c.es)+'</div>'+
+      '<div class="b">'+esc(c.ru)+(c.note?' <span style="color:var(--tx3)">· '+esc(c.note)+'</span>':'')+'</div></div>'+
+      '<div style="font-size:13px">'+mark+'</div></div>';
+  }).join('')+'</div>'+(list.length>400?'<p class="muted">Показаны первые 400.</p>':'');
+}
+function refreshList(){
+  const list = ORDER.filter(c=>{
+    if(FCAT!=='all' && c.cat!==FCAT) return false;
+    if(!FQ) return true;
+    return (c.es+' '+c.ru+' '+c.note).toLowerCase().indexOf(FQ.toLowerCase())>-1;
+  });
+  document.getElementById('flist').innerHTML = phraseList(list);
+}
+function addCustom(){
+  const es = document.getElementById('ces').value.trim();
+  const ru = document.getElementById('cru').value.trim();
+  const no = document.getElementById('cno').value.trim();
+  if(!es || !ru){ alert('Нужны обе строки: испанская и русская.'); return; }
+  S.custom = S.custom || [];
+  S.custom.push({es, ru, note:no, cat:'core'});
+  save(); buildDeck(); render();
+}
+
+/* ===================== ПРОГРЕСС ===================== */
+function viewProgreso(){
+  const seen = seenList(), strong = seen.filter(c=>S.cards[c.id].iv>=21).length;
+  const mid = seen.filter(c=>S.cards[c.id].iv>=5 && S.cards[c.id].iv<21).length;
+  const totalRev = Object.values(S.days).reduce((a,d)=>a+d.rev,0);
+  const days = []; for(let i=29;i>=0;i--){ const d=new Date(Date.now()-i*DAY).toISOString().slice(0,10); days.push(S.days[d]?S.days[d].rev:0); }
+  const mx = Math.max(10,...days);
+  const perCat = Object.keys(CATS).map(k=>{
+    const all = DECK.filter(c=>c.cat===k);
+    const kn = all.filter(c=>S.cards[c.id] && S.cards[c.id].reps>0).length;
+    return {k, n:all.length, kn};
+  });
+  return '<h2>Прогресс</h2><p class="sub">Смысл не в цифрах, а в том, чтобы серия не рвалась. Двадцать минут каждый день бьют три часа по субботам.</p>'+
+  '<div class="card"><div class="kpi"><div><b>'+S.streak+'</b><span>дней подряд</span></div>'+
+  '<div><b>'+seen.length+'</b><span>фраз в работе</span></div>'+
+  '<div><b>'+strong+'</b><span>закреплено</span></div></div>'+
+  '<div class="muted center" style="margin-top:12px">Всего ответов: '+totalRev+' · В колоде: '+DECK.length+' фраз</div></div>'+
+  '<div class="card"><h3>Последние 30 дней</h3><div class="heat">'+
+    days.map(v=>'<i class="'+(v===0?'':(v<mx*0.25?'l1':(v<mx*0.5?'l2':(v<mx*0.8?'l3':'l4'))))+'"></i>').join('')+
+  '</div><p class="muted" style="margin-top:8px">Пустая клетка — пропущенный день. Пропуск одного дня не страшен, двух подряд — уже да.</p></div>'+
+  '<div class="card"><h3>По темам</h3><div class="bars">'+perCat.map(p=>
+    '<div class="bar"><div class="h"><span>'+CATS[p.k].icon+' '+CATS[p.k].name+'</span><span class="muted">'+p.kn+' / '+p.n+'</span></div>'+
+    '<div class="t"><i style="width:'+Math.round(p.kn/Math.max(1,p.n)*100)+'%"></i></div></div>').join('')+'</div>'+
+  '<p class="muted" style="margin-top:10px">🟢 закреплено (интервал 3 недели+) · 🟡 в памяти · 🟠 свежее. Всего в статусе «в памяти» и выше: '+(mid+strong)+'.</p></div>'+
+  '<div class="card flat"><h3>Резервная копия</h3><p class="muted" style="margin:0 0 10px">Прогресс лежит в этом браузере. Переезжаешь на другое устройство или чистишь кэш — сохрани файл.</p>'+
+  '<div class="row"><button class="btn sec" onclick="exportData()">Скачать прогресс</button><button class="btn sec" onclick="document.getElementById(\'imp\').click()">Загрузить</button></div>'+
+  '<input type="file" id="imp" accept=".json" style="display:none" onchange="importData(this)"></div>';
+}
+function exportData(){
+  const name = 'espanol-progreso-'+today()+'.json';
+  const blob = new Blob([JSON.stringify(S)], {type:'application/json'});
+  try{
+    const file = new File([blob], name, {type:'application/json'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file], title:name}); return; }
+  }catch(e){}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function importData(inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e=>{ try{ S = Object.assign(S, JSON.parse(e.target.result)); save(); buildDeck(); render(); alert('Прогресс загружен.'); }catch(err){ alert('Не получилось прочитать файл.'); } };
+  r.readAsText(f);
+}
+
+/* ===================== НАСТРОЙКИ ===================== */
+function viewAjustes(){
+  const es = VOICES.filter(v=>/^es/i.test(v.lang));
+  return '<div style="margin-top:8px"><button class="iconbtn" onclick="go(\'hoy\')">← назад</button></div>'+
+  '<h2>Настройки</h2>'+
+  '<div class="card"><h3>Голос и скорость</h3>'+
+  '<label class="f">Голос ('+es.length+' испанских найдено в системе)</label>'+
+  '<select onchange="S.set.voice=this.value;pickVoice();save();say(\'Hola, qué tal, ¿cómo va todo?\')">'+
+    '<option value="">Авто</option>'+
+    es.map(v=>'<option value="'+esc(v.voiceURI)+'"'+(S.set.voice===v.voiceURI?' selected':'')+'>'+esc(v.name)+' ('+v.lang+')</option>').join('')+
+  '</select>'+
+  (es.length?'':'<p class="muted" style="margin-top:8px">Испанских голосов не найдено. На Mac: Системные настройки → Универсальный доступ → Устный контент → Системный голос → Настроить → испанский (Mónica или Jorge).</p>')+
+  '<label class="f">Темп речи: <b id="rv">'+S.set.rate.toFixed(2)+'</b></label>'+
+  '<input type="range" min="0.6" max="1.2" step="0.02" value="'+S.set.rate+'" oninput="S.set.rate=+this.value;document.getElementById(\'rv\').textContent=(+this.value).toFixed(2)" onchange="save();say(\'Perdona, ¿me lo puedes repetir?\')">'+
+  '<p class="muted">Держи 0.9 первый месяц, потом поднимай к 1.05 — испанцы в жизни говорят быстрее, чем любой учебник.</p>'+
+  '<button class="btn sec" onclick="say(\'Buenas, ¿qué tal? Oye, una cosa: ¿sabes si hay una farmacia por aquí cerca?\')">🔊 Проверить голос</button></div>'+
+  '<div class="card"><h3>Нагрузка</h3>'+
+  '<label class="f">Новых фраз за занятие: <b id="nv">'+S.set.dailyNew+'</b></label>'+
+  '<input type="range" min="2" max="14" step="1" value="'+S.set.dailyNew+'" oninput="S.set.dailyNew=+this.value;document.getElementById(\'nv\').textContent=this.value" onchange="save()">'+
+  '<p class="muted">6 в день — это ~180 фраз в месяц и сессия в пределах 20 минут. Больше 10 почти всегда оборачивается завалом повторений через неделю.</p>'+
+  '<label class="f">Секунд на ответ в дрилле: <b id="dv">'+S.set.drillSec+'</b></label>'+
+  '<input type="range" min="2" max="10" step="1" value="'+S.set.drillSec+'" oninput="S.set.drillSec=+this.value;document.getElementById(\'dv\').textContent=this.value" onchange="save()">'+
+  '<p class="muted">Начни с 5. Когда станет легко — 3. В реальном разговоре у тебя примерно столько и есть.</p></div>'+
+  '<div class="card"><h3>Установка</h3>'+
+  '<p class="muted" style="margin:0 0 8px"><b>iPhone:</b> открой этот адрес в Safari → кнопка «Поделиться» → «На экран «Домой»». Появится иконка, приложение будет работать офлайн и без адресной строки.</p>'+
+  '<p class="muted" style="margin:0"><b>Mac:</b> запускай через «Español a diario.app» — отдельное окно, иконка в Dock.</p>'+
+  '<p class="muted" style="margin:8px 0 0">Сейчас запущено: <b>'+(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'как приложение' : 'в браузере')+'</b>.</p></div>'+
+  '<div class="card"><h3>Микрофон</h3><p class="muted" style="margin:0">Проверка произношения работает в Chrome (и в Safari на Mac). '+
+  (srAvailable?'В этом браузере она доступна.':'В этом браузере её нет — открой файл в Chrome.')+'</p></div>'+
+  '<div class="card flat"><h3>Сброс</h3><p class="muted" style="margin:0 0 10px">Удалит весь прогресс в этом браузере.</p>'+
+  '<button class="btn ghost" onclick="if(confirm(\'Точно стереть весь прогресс?\')){S={cards:{},days:{},streak:0,lastDay:null,dialogs:{},totalMin:0,set:{rate:0.92,voice:\'\',dailyNew:6,drillSec:5,hardMode:false}};save();buildDeck();go(\'hoy\')}">Стереть всё</button></div>';
+}
+
+/* ===================== СТАРТ ===================== */
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+load(); buildDeck(); render();
+setTimeout(pickVoice, 400);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) try{speechSynthesis.cancel()}catch(e){} });
+
+</script>
+</body>
+</html>
